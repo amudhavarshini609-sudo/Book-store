@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find your next favorite read at The Little Book Nook, a friendly online bookstore for curious minds.">
+  <title>The Little Book Nook | Stories for every kind of curious</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="The Little Book Nook home"><span class="brand-icon" aria-hidden="true">✦</span> little nook<span class="brand-period">.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a class="nav-link active" href="#home">Home</a></li>
+        <li><a class="nav-link" href="#books">Books</a></li>
+        <li><a class="nav-link" href="#categories">Categories</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <button class="cart-button" type="button" aria-label="Shopping cart, 0 items">
+        <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg> Cart <span class="cart-count" aria-live="polite">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✳</span> YOUR NEXT CHAPTER STARTS HERE</p>
+        <h1>A little nook<br>for <span>big ideas.</span></h1>
+        <p class="hero-description">Stories to get lost in, ideas to grow with, and a few lovely surprises along the way. Find the book that feels like it was waiting for you.</p>
+        <a class="button button-primary" href="#books">Find your next read <span aria-hidden="true">→</span></a>
+        <div class="reader-note"><div class="reader-avatars" aria-hidden="true"><span>J</span><span>M</span><span>A</span></div><p><strong>A happy place for readers</strong><br><span>Hand-picked with love, always.</span></p></div>
+      </div>
+      <div class="hero-art" role="img" aria-label="A cozy stack of colorful books and a cup of tea">
+        <div class="sun-shape"></div>
+        <div class="hero-note note-top">GOOD STORIES<br>LIVE HERE <span>✦</span></div>
+        <div class="book-stack">
+          <div class="hero-book book-back"><span>SLOW LIVING</span><i>✳</i></div>
+          <div class="hero-book book-middle"><span>WILD WONDER</span><i>✿</i></div>
+          <div class="hero-book book-front"><span>little<br>moments</span><i>✦</i></div>
+        </div>
+        <div class="tea-cup" aria-hidden="true"><span></span></div>
+        <div class="hero-note note-bottom">A GOOD BOOK<br>IS ALWAYS A GOOD IDEA</div>
+        <span class="sparkle sparkle-one" aria-hidden="true">✧</span>
+        <span class="sparkle sparkle-two" aria-hidden="true">✦</span>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Why shop with us">
+      <div class="container benefits-inner">
+        <p><span aria-hidden="true">♡</span> Thoughtfully picked reads</p>
+        <p><span aria-hidden="true">✧</span> A little something for everyone</p>
+        <p><span aria-hidden="true">☼</span> Your cozy corner of the internet</p>
+      </div>
+    </section>
+
+    <section class="books-section section container" id="books">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE BOOKSHELF</p>
+          <h2>Find a book to <span>fall into.</span></h2>
+        </div>
+        <p class="section-description">A few of our current favorites, picked just for you.</p>
+      </div>
+
+      <div class="book-controls" aria-label="Search and filter books">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search books by title</span>
+          <input id="book-search" type="search" placeholder="Search for a book..." autocomplete="off">
+        </label>
+        <div class="category-filters" role="group" aria-label="Filter books by category">
+          <button class="filter-button is-selected" type="button" data-category="All" aria-pressed="true">All books</button>
+          <button class="filter-button" type="button" data-category="Fiction" aria-pressed="false">Fiction</button>
+          <button class="filter-button" type="button" data-category="Science" aria-pressed="false">Science</button>
+          <button class="filter-button" type="button" data-category="Technology" aria-pressed="false">Technology</button>
+          <button class="filter-button" type="button" data-category="Biography" aria-pressed="false">Biography</button>
+        </div>
+      </div>
+
+      <div class="book-grid" id="book-grid" aria-live="polite"></div>
+      <p class="no-results" id="no-results" hidden>No books found. Try a different title or category.</p>
+      <p class="cart-feedback" id="cart-feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="categories-section section" id="categories">
+      <div class="container categories-inner">
+        <div>
+          <p class="eyebrow">A SHELF FOR EVERY MOOD</p>
+          <h2>What are you<br>in the mood <span>for?</span></h2>
+        </div>
+        <div class="category-cards">
+          <a class="category-card category-fiction" href="#books" data-category-link="Fiction"><span class="category-icon" aria-hidden="true">❋</span><span><strong>Fiction</strong><small>Worlds to wander</small></span><span class="category-arrow" aria-hidden="true">↗</span></a>
+          <a class="category-card category-science" href="#books" data-category-link="Science"><span class="category-icon" aria-hidden="true">✳</span><span><strong>Science</strong><small>Curiosity, answered</small></span><span class="category-arrow" aria-hidden="true">↗</span></a>
+          <a class="category-card category-technology" href="#books" data-category-link="Technology"><span class="category-icon" aria-hidden="true">⌘</span><span><strong>Technology</strong><small>Ideas shaping tomorrow</small></span><span class="category-arrow" aria-hidden="true">↗</span></a>
+          <a class="category-card category-biography" href="#books" data-category-link="Biography"><span class="category-icon" aria-hidden="true">♡</span><span><strong>Biography</strong><small>Lives worth knowing</small></span><span class="category-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">LET'S TALK BOOKS</p>
+          <h2>Have a question?<br><span>We're all ears.</span></h2>
+          <p>Need a recommendation, looking for a title, or just want to share what you're reading? Drop us a note. We love a good book chat.</p>
+          <a class="contact-email" href="mailto:hello@littlenookbooks.com">hello@littlenookbooks.com <span aria-hidden="true">↗</span></a>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" placeholder="Jane Smith" autocomplete="name" required minlength="2">
+          </div>
+          <div class="form-row">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="jane@example.com" autocomplete="email" required>
+          </div>
+          <div class="form-row">
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" rows="3" placeholder="Tell us what's on your mind..." required minlength="10"></textarea>
+          </div>
+          <button class="button button-yellow" type="submit">Send us a note <span aria-hidden="true">→</span></button>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#home"><span class="brand-icon" aria-hidden="true">✦</span> little nook<span class="brand-period">.</span></a>
+      <p>A cozy corner for curious readers. <span>© <span id="year"></span> The Little Book Nook</span></p>
+      <a class="back-to-top" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
